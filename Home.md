@@ -112,6 +112,43 @@ and will keep on doing the same to all the remaining requests.
 * Pass tasks to Executor Pool
 * Shutdown the Executor Pool
 7. Example
+```java
+public class ThreadPoolExample {
+
+    public static void main(String[] args) {
+        
+        ExecutorService executorService = Executors.newFixedThreadPool(3);
+
+        Runnable task1 = new Task("Task 1");
+        Runnable task2 = new Task("Task 2");
+        Runnable task3 = new Task("Task 3");
+        Runnable task4 = new Task("Task 4");
+        Runnable task5 = new Task("Task 5");
+        
+        executorService.submit(task1);
+        executorService.submit(task2);
+        executorService.submit(task3);
+        executorService.submit(task4);
+        executorService.submit(task5);
+
+        executorService.shutdown();
+    }
+}
+```
+```java
+class Task implements Runnable {
+    private String taskName;
+
+    public Task(String taskName) {
+        this.taskName = taskName;
+    }
+
+    @Override
+    public void run() {
+        System.out.println("Executing " + taskName + " on thread " + Thread.currentThread().getName());
+    }
+}
+```
 8. Risks in using Thread Pools
 * [Deadlock](https://www.geeksforgeeks.org/deadlock-in-java-multithreading/) : While deadlock can occur in any multi-threaded program, thread pools introduce another case of deadlock, one in which all the executing threads are waiting for the results from the blocked threads waiting in the queue due to the unavailability of threads for execution.
 * Thread Leakage :Thread Leakage occurs if a thread is removed from the pool to execute a task but not returned to it when the task completed. As an example, if the thread throws an exception and pool class does not catch this exception, then the thread will simply exit, reducing the size of the thread pool by one. If this repeats many times, then the pool would eventually become empty and no threads would be available to execute other requests.
