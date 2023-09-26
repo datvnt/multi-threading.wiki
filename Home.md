@@ -93,21 +93,24 @@ public class ThreadExample {
 * ThreadPool will create maximum of 10 threads to process 10 requests at a time.  After process completion of any single Thread, 
 ThreadPool will internally allocate the 11th request to this Thread 
 and will keep on doing the same to all the remaining requests.
-
-3. How a Thread Pool Works
+3. Components in the Thread Pool
+* Worker Threads
+* Task Queue
+* Executor
+4. How a Thread Pool Works
 * ![](https://www.baeldung.com/wp-content/uploads/2016/08/2016-08-10_10-16-52-1024x572.png)
 
-4. Executor Thread Pool Methods
+5. Executor Thread Pool Methods
 * newFixedThreadPool(int)
 * newCachedThreadPool()
 * newSingleThreadExecutor() 
 > In case of a fixed thread pool, if all threads are being currently run by the executor then the pending tasks are placed in a queue and are executed when a thread becomes idle.
-5. Steps to be followed
+6. Steps to be followed
 * Create a task to execute
 * Create Executor Pool using Executors
 * Pass tasks to Executor Pool
 * Shutdown the Executor Pool
-6. Risks in using Thread Pools
+7. Risks in using Thread Pools
 * [Deadlock](https://www.geeksforgeeks.org/deadlock-in-java-multithreading/) : While deadlock can occur in any multi-threaded program, thread pools introduce another case of deadlock, one in which all the executing threads are waiting for the results from the blocked threads waiting in the queue due to the unavailability of threads for execution.
 * Thread Leakage :Thread Leakage occurs if a thread is removed from the pool to execute a task but not returned to it when the task completed. As an example, if the thread throws an exception and pool class does not catch this exception, then the thread will simply exit, reducing the size of the thread pool by one. If this repeats many times, then the pool would eventually become empty and no threads would be available to execute other requests.
 * Resource Thrashing :If the thread pool size is very large then time is wasted in context switching between threads. Having more threads than the optimal number may cause starvation problem leading to resource thrashing as explained.
