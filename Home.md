@@ -94,11 +94,12 @@ public class ThreadExample {
 ThreadPool will internally allocate the 11th request to this Thread 
 and will keep on doing the same to all the remaining requests.
 3. Components in the Thread Pool
+* ExecutorService
+* Blocking Queue
 * Worker Threads
-* Task Queue
-* Executor
+* Task
 4. How a Thread Pool Works
-* ![](https://www.baeldung.com/wp-content/uploads/2016/08/2016-08-10_10-16-52-1024x572.png)
+* ![](https://jenkov.com/images/java-concurrency/thread-pools-1.png)
 
 5. Executor Thread Pool Methods
 * newFixedThreadPool(int)
