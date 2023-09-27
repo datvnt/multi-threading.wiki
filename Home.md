@@ -27,7 +27,8 @@ public class ThreadExample {
     thread1.start();
     thread2.start();
   }
-}```
+}
+```
 2. Implementing the Runnable Interface
 * Another way to create a thread is by implementing the Runnable interface. You create a class that implements Runnable and overrides the run() method.
 * Example
@@ -40,7 +41,8 @@ public class MyRunnable implements Runnable {
       System.out.println("Thread: " + Thread.currentThread().getName() + ", Count: " + i);
     }
   }
-}```
+}
+```
 ```java
 public class ThreadExample {
 
@@ -54,7 +56,8 @@ public class ThreadExample {
     thread1.start();
     thread2.start();
   }
-}```
+}
+```
 > Using the Runnable interface is often preferred because it allows for more flexibility. For example, you can implement multiple interfaces in your class, but you can only extend one class in Java.
 ## Thread Pools
 1. What is thread pools
