@@ -86,7 +86,9 @@ and will keep on doing the same to all the remaining requests.
 5. Executor Thread Pool Methods
 * newFixedThreadPool(int)
 * newCachedThreadPool()
-* newSingleThreadExecutor() 
+* newSingleThreadExecutor()
+* newScheduledThreadPool()
+* newSingleThreadScheduledExecutor()
 > In case of a fixed thread pool, if all threads are being currently run by the executor then the pending tasks are placed in a queue and are executed when a thread becomes idle.
 6. Steps to be followed
 * Create a task to execute
