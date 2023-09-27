@@ -8,13 +8,8 @@ public class MyThread extends Thread {
 
   @Override
   public void run() {
-    for (int i = 1; i <= 5; i++) {
-      System.out.println("Thread 1 - Count: " + i);
-      try {
-        Thread.sleep(1000);
-      } catch (InterruptedException e) {
-        System.out.println("Thread 1 interrupted");
-      }
+    for (int i = 0; i < 5; i++) {
+      System.out.println("Thread: " + Thread.currentThread().getName() + ", Count: " + i);
     }
   }
 }
@@ -25,57 +20,41 @@ public class MyThread extends Thread {
 public class ThreadExample {
 
   public static void main(String[] args) {
-    MyThread thread1 = new MyThread();
-    thread1.start();
 
-    for (int i = 1; i <= 5; i++) {
-      System.out.println("Main Thread - Count: " + i);
-      try {
-        Thread.sleep(1000);
-      } catch (InterruptedException e) {
-        System.out.println("Main Thread interrupted");
-      }
-    }
+    MyThread thread1 = new MyThread();
+    MyThread thread2 = new MyThread();
+
+    thread1.start();
+    thread2.start();
   }
-}
-```
+}```
 2. Implementing the Runnable Interface
 * Another way to create a thread is by implementing the Runnable interface. You create a class that implements Runnable and overrides the run() method.
 * Example
 ```java
 public class MyRunnable implements Runnable {
 
+  @Override
   public void run() {
-    for (int i = 1; i <= 5; i++) {
-      System.out.println("Thread 2 - Count: " + i);
-      try {
-        Thread.sleep(1000);
-      } catch (InterruptedException e) {
-        System.out.println("Thread 2 interrupted");
-      }
+    for (int i = 0; i < 5; i++) {
+      System.out.println("Thread: " + Thread.currentThread().getName() + ", Count: " + i);
     }
   }
-}
-```
+}```
 ```java
 public class ThreadExample {
 
   public static void main(String[] args) {
-    MyRunnable myRunnable = new MyRunnable();
-    Thread thread2 = new Thread(myRunnable);
-    thread2.start();
 
-    for (int i = 1; i <= 5; i++) {
-      System.out.println("Main Thread - Count: " + i);
-      try {
-        Thread.sleep(1000);
-      } catch (InterruptedException e) {
-        System.out.println("Main Thread interrupted");
-      }
-    }
+    Runnable myRunnable = new MyRunnable();
+
+    Thread thread1 = new Thread(myRunnable);
+    Thread thread2 = new Thread(myRunnable);
+
+    thread1.start();
+    thread2.start();
   }
-}
-```
+}```
 > Using the Runnable interface is often preferred because it allows for more flexibility. For example, you can implement multiple interfaces in your class, but you can only extend one class in Java.
 ## Thread Pools
 1. What is thread pools
