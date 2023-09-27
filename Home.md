@@ -1,5 +1,5 @@
 Welcome to the multi-threading wiki!
-## Creating Threads in Java
+## Create Thread in Java
 1. Extending the Thread Class
 * Create a thread by creating a class that extends the Thread class and overrides the run() method. The run() method contains the code that will be executed by the thread.
 * Example
