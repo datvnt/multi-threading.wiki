@@ -57,3 +57,11 @@ and will keep on doing the same to all the remaining requests.
 2. How to get and set priority of a thread.
 * public final int getPriority()
 * public final void setPriority(int newPriority)
+
+## Runnable
+
+## Callable
+
+## Synchronized
+
+
