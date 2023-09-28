@@ -58,9 +58,20 @@ and will keep on doing the same to all the remaining requests.
 * public final int getPriority()
 * public final void setPriority(int newPriority)
 
-## Runnable
+## Callable and Future in Java
+1. The need for Callable
+* There are two ways of creating threads – one by extending the Thread class and other by creating a thread with a Runnable
+* However, one feature lacking in  Runnable is that we cannot make a thread return result when it terminates, i.e. when run() completes. For supporting this feature, the Callable interface is present in Java.
+2. Callable vs Runnable
+* For implementing Runnable, the run() method needs to be implemented which does not return anything, while for a Callable, the call() method needs to be implemented which returns a result on completion.
+* Note that a thread can’t be created with a Callable, it can only be created with a Runnable.
+* Another difference is that the call() method can throw an exception whereas run() cannot.
+3. Future
+* When the call() method completes, answer must be stored in an object known to the main thread, so that the main thread can know about the result that the thread returned
+* Observe that Callable and Future do two different things – Callable is similar to Runnable, in that it encapsulates a task that is meant to run on another thread, whereas a Future is used to store a result obtained from a different thread
+* To create the thread, a Runnable is required. To obtain the result, a Future is required.
+* The Java library has the concrete type FutureTask, which implements Runnable and Future, combining both functionality conveniently.
 
-## Callable
 
 ## Synchronized
 
