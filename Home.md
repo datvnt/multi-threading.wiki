@@ -71,6 +71,4 @@ and will keep on doing the same to all the remaining requests.
 * The Java library has the concrete type FutureTask, which implements Runnable and Future, combining both functionality conveniently.
 
 
-## Synchronized
-
 
