@@ -61,5 +61,19 @@ and will keep on doing the same to all the remaining requests.
 
 ## Runnable vs Callable
 1. Return Values
-1.1 With Runnable
-1.2 With Callable
+* With Runnable
+> The Runnable interface is a functional interface and has a single run() method that doesn’t accept any parameters or return any values.
+
+* With Callable
+> The Callable interface is a generic interface containing a single call() method that returns a generic value V:
+
+
+2. Exception Handling
+* With Runnable
+> Since the method signature does not have the “throws” clause specified, we don’t have a way to propagate further checked exceptions.
+
+
+
+* With Callable
+> Callable‘s call() method contains the “throws Exception” clause, so we can easily propagate checked exceptions further:
+
