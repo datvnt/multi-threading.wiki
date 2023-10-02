@@ -35,9 +35,6 @@ and will keep on doing the same to all the remaining requests.
 * newCachedThreadPool()
 * newSingleThreadExecutor()
 * newScheduledThreadPool(int corePoolSize)
-> schedule(Runnable command, long delay, TimeUnit unit)
-> scheduleAtFixedRate(Runnable command, long initialDelay, long period, TimeUnit unit)
-> scheduleWithFixedDelay(Runnable command, long initialDelay, long delay, TimeUnit unit)
 * newSingleThreadScheduledExecutor()
 > In case of a fixed thread pool, if all threads are being currently run by the executor then the pending tasks are placed in a queue and are executed when a thread becomes idle.
 6. Steps to be followed
@@ -67,13 +64,10 @@ and will keep on doing the same to all the remaining requests.
 * With Callable
 > The Callable interface is a generic interface containing a single call() method that returns a generic value V:
 
-
 2. Exception Handling
 * With Runnable
 > Since the method signature does not have the “throws” clause specified, we don’t have a way to propagate further checked exceptions.
 
 
-
 * With Callable
 > Callable‘s call() method contains the “throws Exception” clause, so we can easily propagate checked exceptions further:
-
